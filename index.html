@@ -6,43 +6,48 @@
 <title>arrow.1.1</title>
 <style>
 :root{--bg:#050505;--panel:rgba(8,8,8,.88);--line:#202020;--line-hi:#d6d6d6;--text:#c9c9c9;--dim:#767676;--head:#f2f2f2;
+--accent:#4aa3df;--accent-dim:#206694;--glow:rgba(74,163,223,.35);
 --font:"Courier New",Courier,ui-monospace,monospace;color-scheme:dark;box-sizing:border-box;
 padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
 :root[data-theme="dark"]{color-scheme:dark}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.7;
-display:flex;align-items:center;justify-content:center;padding:32px 16px}
+body{margin:0;min-height:100%;background:radial-gradient(900px circle at 50% -10%,rgba(32,102,148,.16),transparent 60%),var(--bg);
+color:var(--text);font-family:var(--font);font-size:14px;line-height:1.7;display:flex;align-items:center;justify-content:center;padding:32px 16px}
 #rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .card{position:relative;z-index:1;width:100%;max-width:640px;background:var(--panel);border:1px solid var(--line);border-radius:14px;
-backdrop-filter:blur(2px);overflow:hidden}
-nav{display:flex;gap:6px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto}
-nav button{position:relative;background:none;border:0;font:inherit;color:var(--dim);padding:14px 10px;cursor:pointer;white-space:nowrap;transition:color .2s}
+backdrop-filter:blur(2px);overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 60px rgba(32,102,148,.14)}
+.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(74,163,223,.09),transparent 60%)}
+nav{position:relative;display:flex;gap:6px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{position:relative;background:none;border:0;font:inherit;color:var(--dim);padding:14px 10px;cursor:pointer;white-space:nowrap;transition:color .2s,text-shadow .2s}
 nav button:hover{color:var(--text)}
-nav button[aria-selected="true"]{color:var(--head)}
-nav button::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:1px;background:var(--line-hi);transform:scaleX(0);transition:transform .25s}
+nav button[aria-selected="true"]{color:var(--head);text-shadow:0 0 12px var(--glow)}
+nav button::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:1px;background:var(--accent);box-shadow:0 0 10px var(--glow);transform:scaleX(0);transition:transform .25s}
 nav button[aria-selected="true"]::after{transform:scaleX(1)}
-nav button:focus-visible,a:focus-visible{outline:1px solid var(--line-hi);outline-offset:2px}
-.panel{padding:26px 28px 30px}
+nav button:focus-visible,a:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+.panel{position:relative;padding:26px 28px 30px}
 .panel:not([hidden]){animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .me{display:flex;gap:24px;align-items:flex-start}
-.avatar{flex:0 0 84px;width:84px;height:84px;border-radius:50%;border:1px solid var(--line);background:#101010;display:grid;place-items:center;overflow:hidden}
-h1{margin:0 0 8px;font-size:28px;font-weight:400;color:var(--head);letter-spacing:.5px}
+.avatar{position:relative;flex:0 0 84px;width:84px;height:84px;border-radius:50%;border:1px solid var(--accent-dim);background:#101010;display:grid;place-items:center;overflow:hidden;box-shadow:0 0 0 3px rgba(32,102,148,.15),0 0 24px var(--glow)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+h1{margin:0 0 8px;font-size:28px;font-weight:400;color:var(--head);letter-spacing:.5px;text-shadow:0 0 18px var(--glow)}
 p{margin:0 0 14px}
 hr{border:0;border-top:1px solid var(--line);margin:22px 0}
 .label{font-size:11px;letter-spacing:2px;color:var(--dim);margin:0 0 10px}
 .pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.pill,.chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 14px;color:var(--text);text-decoration:none;background:#090909;transition:border-color .2s,color .2s}
-a.pill:hover,.chip:hover{border-color:var(--line-hi);color:var(--head)}
-.pill.discord{border-color:#2b2f5a}
-.proj{display:block;position:relative;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;text-decoration:none;color:var(--text);background:#080808;transition:border-color .2s,transform .2s}
-.proj:hover{border-color:var(--line-hi);transform:translateY(-1px)}
+.pill,.chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 14px;color:var(--text);text-decoration:none;background:#090909;transition:border-color .2s,color .2s,box-shadow .2s}
+a.pill:hover,.chip:hover{border-color:var(--accent);color:var(--head);box-shadow:0 0 14px var(--glow)}
+.pill.accent{border-color:var(--accent-dim)}
+.proj{display:block;position:relative;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px;text-decoration:none;color:var(--text);background:#080808;transition:border-color .2s,transform .2s,box-shadow .2s}
+.proj:last-child{margin-bottom:0}
+.proj:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 0 18px var(--glow)}
 .proj b{display:block;color:var(--head);font-weight:400;font-size:15px;margin-bottom:6px}
-.proj span.d{display:block;font-size:13px;margin-bottom:10px}
-.proj span.t{display:block;font-size:12px;color:var(--dim)}
-.proj i{position:absolute;top:14px;right:16px;font-style:normal;color:var(--dim)}
+.proj .d{display:block;font-size:13px;margin-bottom:10px}
+.proj .t{display:block;font-size:12px;color:var(--dim)}
+.proj i{position:absolute;top:14px;right:16px;font-style:normal;color:var(--dim);transition:color .2s}
+.proj:hover i{color:var(--accent)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:520px){.me{flex-direction:column}.panel{padding:22px 20px 26px}h1{font-size:24px}}
 @media (prefers-reduced-motion:reduce){.panel:not([hidden]){animation:none}*{transition:none!important}}
@@ -50,7 +55,7 @@ a.pill:hover,.chip:hover{border-color:var(--line-hi);color:var(--head)}
 </head>
 <body>
 <canvas id="rain" aria-hidden="true"></canvas>
-<main class="card">
+<main class="card" id="card">
   <nav role="tablist" aria-label="Sections">
     <button role="tab" data-tab="me" aria-selected="true">me</button>
     <button role="tab" data-tab="about" aria-selected="false">about</button>
@@ -60,54 +65,81 @@ a.pill:hover,.chip:hover{border-color:var(--line-hi);color:var(--head)}
 
   <section class="panel" id="panel-me" role="tabpanel">
     <div class="me">
-      <div class="avatar" aria-hidden="true">
-        <svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="33" r="13" fill="#2a2a2a"/><path d="M14 84c2-18 14-28 28-28s26 10 28 28z" fill="#2a2a2a"/></svg>
+      <div class="avatar" id="avatar">
+        <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="33" r="13" fill="#2a2a2a"/><path d="M14 84c2-18 14-28 28-28s26 10 28 28z" fill="#2a2a2a"/></svg>
       </div>
       <div>
-        <h1>arrow.1.1</h1>
-        <p>Developer who builds Discord bots, Roblox systems and the web tools behind them. I like quiet software: verification, moderation and automation that keeps running when nobody is watching.</p>
+        <h1 id="name"></h1>
+        <p id="bio"></p>
       </div>
     </div>
     <hr>
     <p class="label">SITES BY ME</p>
-    <div class="pills">
-      <a class="pill" href="https://arrowindustries.xyz" target="_blank" rel="noopener">arrowindustries.xyz ↗</a>
-      <a class="pill" href="https://discord.gg/UZ7raGDKhV" target="_blank" rel="noopener">royal guard ↗</a>
-    </div>
+    <div class="pills" id="sites"></div>
     <p class="label">FIND ME</p>
-    <div class="pills" style="margin-bottom:0">
-      <a class="pill discord" id="discord" href="https://discord.gg/UZ7raGDKhV" target="_blank" rel="noopener">discord · arrow.1.1 ↗</a>
-    </div>
+    <div class="pills" id="find" style="margin-bottom:0"></div>
   </section>
 
-  <section class="panel" id="panel-about" role="tabpanel" hidden>
-    <p>I build things that work quietly in the background: bots that respond, APIs that hold up and tools that other people can rely on without thinking about them.</p>
-    <p>Most of my time goes into Discord bots and Roblox systems, plus the web side that connects them: account linking, admin panels and dashboards.</p>
-    <p style="margin-bottom:0">I like clean code, simple interfaces and projects that feel like they belong to one person.</p>
-  </section>
-
-  <section class="panel" id="panel-projects" role="tabpanel" hidden>
-    <a class="proj" href="https://discord.gg/UZ7raGDKhV" target="_blank" rel="noopener"><i>↗</i>
-      <b>royalguard</b>
-      <span class="d">A verification and moderation bot for Roblox group communities, with per-server branding.</span>
-      <span class="t">Python, discord.py, MongoDB, Flask, Railway</span></a>
-    <a class="proj" href="https://arrowindustries.xyz" target="_blank" rel="noopener" style="margin-bottom:0"><i>↗</i>
-      <b>arrowindustries.xyz</b>
-      <span class="d">The web side of the bot: Discord and Roblox account linking, an admin panel and a server listing.</span>
-      <span class="t">Python, Flask, MongoDB, HTML, CSS</span></a>
-  </section>
-
-  <section class="panel" id="panel-specializing-in" role="tabpanel" hidden>
-    <div class="chips">
-      <span class="chip">discord bots</span><span class="chip">roblox systems</span><span class="chip">verification flows</span>
-      <span class="chip">moderation tools</span><span class="chip">APIs</span><span class="chip">backend logic</span>
-      <span class="chip">automation</span><span class="chip">web interfaces</span>
-    </div>
-  </section>
+  <section class="panel" id="panel-about" role="tabpanel" hidden></section>
+  <section class="panel" id="panel-projects" role="tabpanel" hidden></section>
+  <section class="panel" id="panel-specializing-in" role="tabpanel" hidden><div class="chips" id="skills"></div></section>
 </main>
 
 <script>
+/* ===== EDIT YOUR DETAILS HERE ===== */
+var PROFILE={
+  name:"arrow.1.1",
+  avatar:"avatar.png",   /* upload this file to the repo; falls back to the silhouette if missing */
+  bio:"Developer who builds Discord bots, Roblox systems and the web tools behind them. I like quiet software: verification, moderation and automation that keeps running when nobody is watching.",
+  about:[
+    "I build things that work quietly in the background: bots that respond, APIs that hold up and tools that other people can rely on without thinking about them.",
+    "Most of my time goes into Discord bots and Roblox systems, plus the web side that connects them: account linking, admin panels and dashboards.",
+    "I like clean code, simple interfaces and projects that feel like they belong to one person."
+  ],
+  sites:[
+    {label:"arrowindustries.xyz",url:"https://arrowindustries.xyz"},
+    {label:"royal guard",url:"https://discord.gg/UZ7raGDKhV"}
+  ],
+  find:[
+    {label:"discord · arrow.1.1",url:"https://discord.gg/UZ7raGDKhV",accent:true}
+  ],
+  projects:[
+    {name:"royalguard",desc:"A verification and moderation bot for Roblox group communities, with per-server branding.",tags:"Python, discord.py, MongoDB, Flask, Railway",url:"https://discord.gg/UZ7raGDKhV"},
+    {name:"arrowindustries.xyz",desc:"The web side of the bot: Discord and Roblox account linking, an admin panel and a server listing.",tags:"Python, Flask, MongoDB, HTML, CSS",url:"https://arrowindustries.xyz"}
+  ],
+  skills:["discord bots","roblox systems","verification flows","moderation tools","APIs","backend logic","automation","web interfaces"]
+};
+/* ===== END OF DETAILS ===== */
+
 (function(){
+  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+  function link(cls,item){var a=el('a',cls+(item.accent?' accent':''),item.label+' ↗');a.href=item.url;a.target='_blank';a.rel='noopener';return a}
+
+  document.title=PROFILE.name;
+  document.getElementById('name').textContent=PROFILE.name;
+  document.getElementById('bio').textContent=PROFILE.bio;
+  PROFILE.sites.forEach(function(s){document.getElementById('sites').appendChild(link('pill',s))});
+  PROFILE.find.forEach(function(s){document.getElementById('find').appendChild(link('pill',s))});
+  PROFILE.skills.forEach(function(s){document.getElementById('skills').appendChild(el('span','chip',s))});
+
+  var about=document.getElementById('panel-about');
+  PROFILE.about.forEach(function(t,i){var p=el('p',null,t);if(i===PROFILE.about.length-1)p.style.marginBottom='0';about.appendChild(p)});
+
+  var projects=document.getElementById('panel-projects');
+  PROFILE.projects.forEach(function(p){
+    var a=el('a','proj');a.href=p.url;a.target='_blank';a.rel='noopener';
+    a.appendChild(el('i',null,'↗'));a.appendChild(el('b',null,p.name));
+    a.appendChild(el('span','d',p.desc));a.appendChild(el('span','t',p.tags));
+    projects.appendChild(a);
+  });
+
+  if(PROFILE.avatar){
+    var img=new Image();img.alt=PROFILE.name;
+    img.onerror=function(){if(img.parentNode)img.parentNode.removeChild(img)};
+    img.src=PROFILE.avatar;
+    document.getElementById('avatar').appendChild(img);
+  }
+
   var tabs=[].slice.call(document.querySelectorAll('[role="tab"]'));
   var panels=[].slice.call(document.querySelectorAll('[role="tabpanel"]'));
   function show(id,push){
@@ -126,6 +158,13 @@ a.pill:hover,.chip:hover{border-color:var(--line-hi);color:var(--head)}
   window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1));
 
+  var card=document.getElementById('card');
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    card.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+
   var c=document.getElementById('rain'),x=c.getContext('2d'),w,h,drops=[];
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function size(){w=c.width=innerWidth;h=c.height=innerHeight;
@@ -133,7 +172,7 @@ a.pill:hover,.chip:hover{border-color:var(--line-hi);color:var(--head)}
   function draw(){
     x.clearRect(0,0,w,h);x.lineWidth=1;
     drops.forEach(function(d){
-      x.strokeStyle='rgba(255,255,255,'+d.a+')';x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*.25,d.y+d.l);x.stroke();
+      x.strokeStyle='rgba(160,200,235,'+d.a+')';x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x-d.l*.25,d.y+d.l);x.stroke();
       if(!still){d.y+=d.s;d.x-=d.s*.25;if(d.y>h||d.x<-20){d.y=-d.l;d.x=Math.random()*(w+80)}}
     });
     if(!still)requestAnimationFrame(draw);
