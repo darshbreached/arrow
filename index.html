@@ -6,74 +6,67 @@
 <title>arrow.1.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0a0b;--ink:#f2f0ea;--dim:#908e87;--rule:rgba(242,240,234,.14);--panel:rgba(255,255,255,.035);--accent:#ff6a3d;
---head:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
---body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+:root{--bg:#0a0a0a;--ink:#e8e6e1;--dim:#7a7872;--rule:rgba(232,230,225,.12);--accent:#9ec5e8;
+--serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
 :root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-#chaos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:24px 22px 36px;min-height:100vh;display:flex;flex-direction:column;pointer-events:none}
-.wrap a,.wrap button,.wrap p,.wrap h1,.wrap h2,.wrap h3,.wrap dd,.wrap dt,.wrap time,.wrap span{pointer-events:auto}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:14.5px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#drift{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:700px;margin:0 auto;padding:34px 24px 40px;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
-.who{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:18px;white-space:nowrap}
-.who img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{padding:6px 15px;border:1px solid var(--rule);border-radius:99px;font-size:14px;color:var(--dim);transition:color .2s,border-color .2s,background .2s}
-nav a:hover{color:var(--ink);border-color:var(--ink)}
-nav a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#0a0a0b;font-weight:500}
-.page{animation:in .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-h1,h2,h3{font-family:var(--head);margin:0}
-.name{font-weight:700;font-size:clamp(64px,19vw,168px);line-height:.9;letter-spacing:-.045em;margin:58px 0 28px}
-.name span{color:var(--accent)}
-.intro{max-width:30em;font-size:clamp(19px,2.4vw,24px);line-height:1.5;margin:0 0 44px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 52px}
-.stat{border:1px solid var(--rule);background:var(--panel);border-radius:16px;padding:16px 16px 14px}
-.stat b{display:block;font-family:var(--head);font-size:clamp(30px,8vw,46px);line-height:1;color:var(--accent);margin-bottom:8px}
-.stat span{display:block;font-size:13px;line-height:1.4;color:var(--dim)}
-.sec{margin:0 0 18px;font-size:13px;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
-.sec::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:10px;border-radius:2px}
-.entry{position:relative;margin-left:4px;padding:2px 0 26px 24px;border-left:1px solid var(--rule)}
-.entry::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
-.entry time{font-size:13px;color:var(--dim)}
-.entry h3{font-size:22px;margin:2px 0 4px;font-weight:500}
-.entry p{margin:0;color:#cfccc4;max-width:44em}
-.more{display:inline-block;margin-top:6px;color:var(--accent);font-weight:500}
-.more:hover{text-decoration:underline}
-.pt{font-weight:700;font-size:clamp(40px,9vw,72px);line-height:1;letter-spacing:-.03em;margin:52px 0 20px}
-.lead{max-width:36em;font-size:19px;margin:0 0 32px}
-.proj{border:1px solid var(--rule);background:var(--panel);border-radius:20px;padding:26px 24px;margin-bottom:18px;transition:border-color .25s,transform .25s}
-.proj:hover{border-color:var(--accent);transform:translateY(-2px)}
-.proj h3{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
-.proj .tag{color:var(--accent);font-size:14px;margin:0 0 14px}
-.proj p{margin:0 0 14px;max-width:42em;color:#cfccc4}
-.proj a.vis{color:var(--ink);font-weight:500;border-bottom:1px solid var(--accent)}
-.proj a.vis:hover{color:var(--accent)}
-dl{margin:18px 0 16px;display:grid;grid-template-columns:1fr;gap:6px 24px}
-@media (min-width:700px){dl{grid-template-columns:170px 1fr}}
-dt{font-weight:500;margin-top:8px}
-dd{margin:0;color:#cfccc4}
-.prose p{max-width:38em;font-size:19px;margin:0 0 20px}
-.big{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;border-radius:99px;background:var(--accent);color:#0a0a0b;font-family:var(--head);font-weight:700;font-size:clamp(22px,5vw,32px);margin:4px 10px 22px 0;transition:transform .2s,box-shadow .2s}
-.big:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(255,106,61,.35)}
-.fine{color:var(--dim);font-size:14px;max-width:34em}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--dim)}
-footer a:hover{color:var(--ink)}
-footer .nx{color:var(--accent);font-weight:500}
-@media (max-width:480px){.stats{gap:8px}.stat{padding:14px 12px}.name{margin-top:44px}}
+a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 28px;font-size:13px}
+.who{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.who img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+nav a{color:var(--dim);padding-bottom:2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-color:var(--dim)}
+.page{animation:in .6s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-weight:400;margin:0}
+.hero{padding:19vh 0 15vh}
+.name{font-family:var(--serif);font-size:clamp(78px,22vw,170px);line-height:.9;letter-spacing:-.02em}
+.name small{font-family:var(--mono);font-size:.2em;letter-spacing:0;color:var(--dim);margin-left:.4em;position:relative;top:-.15em}
+.intro{max-width:34em;margin:34px 0 0;color:#bdbbb5}
+.cue{margin:80px 0 0;color:var(--dim);font-size:13px}
+.cue a{color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:2px;transition:border-color .2s,color .2s}
+.cue a:hover{color:var(--accent);border-color:var(--accent)}
+.pt{font-family:var(--serif);font-size:clamp(52px,13vw,92px);line-height:1;letter-spacing:-.015em;margin:15vh 0 28px}
+.lead{max-width:34em;margin:0 0 70px;color:#bdbbb5}
+.entry{padding:0 0 54px}
+.entry time{display:block;color:var(--dim);font-size:12px;letter-spacing:.06em;margin-bottom:6px}
+.entry h3{font-family:var(--serif);font-size:30px;line-height:1.15;margin-bottom:8px}
+.entry p{margin:0;max-width:38em;color:#bdbbb5}
+.proj{padding:0 0 86px}
+.proj h3{font-family:var(--serif);font-size:clamp(38px,8vw,56px);line-height:1.05;margin-bottom:6px}
+.proj .tag{color:var(--dim);font-size:12.5px;margin:0 0 22px}
+.proj p{margin:0 0 20px;max-width:38em;color:#bdbbb5}
+dl{margin:26px 0 28px;display:grid;grid-template-columns:1fr;gap:4px 30px;max-width:40em}
+@media (min-width:640px){dl{grid-template-columns:130px 1fr}}
+dt{color:var(--dim);margin-top:14px}
+dd{margin:0;color:#bdbbb5}
+.vis{color:var(--ink);border-bottom:1px solid var(--rule);padding-bottom:2px;transition:color .2s,border-color .2s}
+.vis:hover{color:var(--accent);border-color:var(--accent)}
+.prose p{max-width:36em;margin:0 0 34px;color:#bdbbb5}
+.big{display:inline-block;font-family:var(--serif);font-size:clamp(40px,10vw,76px);line-height:1.1;border-bottom:1px solid var(--rule);margin:0 0 34px;transition:color .2s,border-color .2s}
+.big:hover{color:var(--accent);border-color:var(--accent)}
+.fine{color:var(--dim);font-size:12.5px;max-width:34em}
+.sep{height:1px;background:var(--rule);margin:0 0 56px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:20vh;font-size:12.5px;color:var(--dim)}
+footer a{color:var(--ink);transition:color .2s}
+footer a:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){.page{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="chaos" aria-hidden="true"></canvas>
+<canvas id="drift" aria-hidden="true"></canvas>
 <div class="wrap">
   <header class="top">
     <a class="who" href="#home" id="who"><span id="brand"></span></a>
@@ -82,12 +75,11 @@ footer .nx{color:var(--accent);font-weight:500}
 
   <main>
     <section class="page" id="page-home" hidden>
-      <h1 class="name" id="name"></h1>
-      <p class="intro" id="intro"></p>
-      <div class="stats" id="stats"></div>
-      <p class="sec">Latest from the log</p>
-      <div id="latest"></div>
-      <a class="more" href="#log">See the whole log →</a>
+      <div class="hero">
+        <h1 class="name" id="name"></h1>
+        <p class="intro" id="intro"></p>
+        <p class="cue">latest: <a id="latestLink" href="#log"></a></p>
+      </div>
     </section>
 
     <section class="page" id="page-work" hidden>
@@ -102,22 +94,23 @@ footer .nx{color:var(--accent);font-weight:500}
       <div id="logList"></div>
     </section>
 
-    <section class="page" id="page-about" hidden>
-      <h2 class="pt">About</h2>
-      <div class="prose" id="aboutText"></div>
+    <section class="page" id="page-bio" hidden>
+      <h2 class="pt">Bio</h2>
+      <div class="prose" id="bioText"></div>
     </section>
 
     <section class="page" id="page-contact" hidden>
       <h2 class="pt">Contact</h2>
       <p class="lead" id="contactLead"></p>
       <div id="links"></div>
+      <div class="sep"></div>
       <p class="fine" id="fine"></p>
     </section>
   </main>
 
   <footer>
     <span id="foot"></span>
-    <a class="nx" id="next" href="#work"></a>
+    <a id="next" href="#work"></a>
   </footer>
 </div>
 
@@ -127,45 +120,40 @@ var DATA={
   name:"arrow.1.1",
   avatar:"avatar.png",   /* optional: upload a square picture to the repo with this name */
   intro:"I make Discord bots for Roblox communities, and the websites behind them. The main one is Royal Guard, which handles verification, ranks and roles for military-style groups.",
-  stats:[
-    {n:"4",l:"ways to verify a member"},
-    {n:"1",l:"codebase behind every bot"},
-    {n:"0",l:"tickets needed with a Discord connection"}
-  ],
   workLead:"Two projects that run every day.",
   work:[
     {
       name:"Royal Guard",
-      tag:"Discord bot · Python, MongoDB",
+      tag:"discord bot · python, mongodb",
       text:"Connects a member’s Discord account to their Roblox account, then gives them the roles that match their rank in the group. One codebase runs separately branded bots for different communities, each with its own name, crest and settings.",
       list:[
-        {k:"Ways to verify",v:"Roblox login, a private ticket, confirming inside a small Roblox game, or reading the Roblox account already linked in Discord settings."},
-        {k:"Ranks and roles",v:"Rank binds tie a Roblox group rank to Discord roles and an optional nickname prefix. Staff can browse them per group."},
-        {k:"Staff tools",v:"Manual verify and unverify, logs for every verification, and a dashboard for server owners."}
+        {k:"verify",v:"Roblox login, a private ticket, confirming inside a small Roblox game, or reading the Roblox account already linked in Discord settings."},
+        {k:"ranks",v:"Rank binds tie a Roblox group rank to Discord roles and an optional nickname prefix. Staff can browse them per group."},
+        {k:"staff",v:"Manual verify and unverify, logs for every verification, and a dashboard for server owners."}
       ],
-      url:"https://discord.gg/UZ7raGDKhV",urlLabel:"Join the support server"
+      url:"https://discord.gg/UZ7raGDKhV",urlLabel:"join the support server"
     },
     {
       name:"arrowindustries.xyz",
-      tag:"Website · Flask, hosted on Railway",
+      tag:"website · flask, hosted on railway",
       text:"The website behind the bot. It handles the login and linking pages, receives confirmations from the Roblox game and holds the admin panel.",
       list:[],
-      url:"https://arrowindustries.xyz",urlLabel:"Visit the site"
+      url:"https://arrowindustries.xyz",urlLabel:"visit the site"
     }
   ],
   logLead:"Short notes on what I’ve been changing.",
   log:[
-    {date:"1 Dec 2026",title:"Moved to my own domains",text:"The bot’s website now lives on its own domain, and this site has another."},
-    {date:"24 Nov 2026",title:"Verify with Discord connections",text:"Members can verify using the Roblox account they already linked in Discord’s settings. Their roles arrive a few seconds after they finish."},
-    {date:"24 Nov 2026",title:"A better view of rank binds",text:"Staff pick a group from a dropdown and see every rank with its nickname prefix and bound roles on one screen."}
+    {date:"2026-12-01",title:"Moved to my own domains",text:"The bot’s website now lives on its own domain, and this site has another."},
+    {date:"2026-11-24",title:"Verify with Discord connections",text:"Members can verify using the Roblox account they already linked in Discord’s settings. Their roles arrive a few seconds after they finish."},
+    {date:"2026-11-24",title:"A better view of rank binds",text:"Staff pick a group from a dropdown and see every rank with its nickname prefix and bound roles on one screen."}
   ],
-  about:[
+  bio:[
     "I build things for Roblox communities that run on Discord: bots, verification flows and the small websites behind them.",
     "Most of it starts with a request from staff, like “can members verify without opening a ticket?” or “can we see every rank at a glance?” I try to keep the result simple enough for a moderator to use without asking me.",
     "I run the bot and its website myself, so when something breaks, I’m the one fixing it."
   ],
   contactLead:"The quickest way to reach me is on Discord.",
-  links:[{label:"Message me on Discord ↗",url:"https://discord.gg/UZ7raGDKhV"}],
+  links:[{label:"Discord ↗",url:"https://discord.gg/UZ7raGDKhV"}],
   fine:"This site is independent and not affiliated with any other developer or portfolio."
 };
 /* ===== END OF DETAILS ===== */
@@ -178,7 +166,7 @@ var DATA={
     d.appendChild(el('h3',null,e.title));d.appendChild(el('p',null,e.text));return d;
   }
 
-  var PAGES=[{id:'home',label:'Home'},{id:'work',label:'Work'},{id:'log',label:'Log'},{id:'about',label:'About'},{id:'contact',label:'Contact'}];
+  var PAGES=[{id:'home',label:'home'},{id:'work',label:'work'},{id:'log',label:'log'},{id:'bio',label:'bio'},{id:'contact',label:'contact'}];
 
   $('brand').textContent=DATA.name;
   $('intro').textContent=DATA.intro;
@@ -187,12 +175,13 @@ var DATA={
   $('contactLead').textContent=DATA.contactLead;
   $('fine').textContent=DATA.fine;
   $('foot').textContent='© 2026 '+DATA.name;
+  $('latestLink').textContent=DATA.log[0].title+' →';
 
   var nm=$('name'),dot=DATA.name.indexOf('.');
   nm.setAttribute('aria-label',DATA.name);
   if(dot>0){
     nm.appendChild(document.createTextNode(DATA.name.slice(0,dot)));
-    nm.appendChild(el('span',null,DATA.name.slice(dot)));
+    nm.appendChild(el('small',null,DATA.name.slice(dot)));
   }else nm.textContent=DATA.name;
 
   if(DATA.avatar){
@@ -203,10 +192,8 @@ var DATA={
 
   PAGES.forEach(function(p){var a=el('a',null,p.label);a.href='#'+p.id;a.dataset.id=p.id;$('nav').appendChild(a)});
 
-  DATA.stats.forEach(function(s){var d=el('div','stat');d.appendChild(el('b',null,s.n));d.appendChild(el('span',null,s.l));$('stats').appendChild(d)});
-  DATA.log.slice(0,3).forEach(function(e){$('latest').appendChild(entry(e))});
   DATA.log.forEach(function(e){$('logList').appendChild(entry(e))});
-  DATA.about.forEach(function(t){$('aboutText').appendChild(el('p',null,t))});
+  DATA.bio.forEach(function(t){$('bioText').appendChild(el('p',null,t))});
   DATA.links.forEach(function(l){var a=el('a','big',l.label);a.href=l.url;a.target='_blank';a.rel='noopener';$('links').appendChild(a)});
 
   DATA.work.forEach(function(w){
@@ -227,99 +214,51 @@ var DATA={
     [].forEach.call($('nav').children,function(a){a.setAttribute('aria-current',a.dataset.id===p.id?'page':'false')});
     document.title=p.id==='home'?DATA.name:DATA.name+' · '+p.label;
     var nx=PAGES[(PAGES.indexOf(p)+1)%PAGES.length];
-    $('next').textContent='Next: '+nx.label+' →';$('next').href='#'+nx.id;
+    $('next').textContent='next: '+nx.label+' →';$('next').href='#'+nx.id;
     window.scrollTo(0,0);
   }
   addEventListener('hashchange',function(){show(location.hash.slice(1))});
   show(location.hash.slice(1)||'home');
 })();
 
-/* ===== background: flying arrows that dodge your finger/cursor; tap empty space for a burst ===== */
+/* ===== background: a few faint arrows drifting very slowly ===== */
 (function(){
-  var c=document.getElementById('chaos'),x=c.getContext('2d');
-  var w,h,dpr=Math.min(window.devicePixelRatio||1,2),arrows=[],bursts=[],bars=[],nextBar=0,mx=-999,my=-999;
+  var c=document.getElementById('drift'),x=c.getContext('2d');
+  var w,h,dpr=Math.min(window.devicePixelRatio||1,2),arrows=[];
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var COLS=['255,106,61','111,179,230','242,240,234','127,209,160'];
-  var R=170;
   function rnd(a,b){return a+Math.random()*(b-a)}
 
-  function make(){
-    return{x:rnd(0,w),y:rnd(0,h),a:rnd(0,Math.PI*2),v:rnd(.25,1.6),len:rnd(14,70),
-      turn:rnd(-.006,.006),al:rnd(.1,.26),col:COLS[Math.floor(Math.random()*COLS.length)],lw:rnd(.6,1.6)};
-  }
   function size(){
     w=window.innerWidth;h=window.innerHeight;
     c.width=Math.floor(w*dpr);c.height=Math.floor(h*dpr);
     x.setTransform(dpr,0,0,dpr,0,0);
-    x.fillStyle='#0a0a0b';x.fillRect(0,0,w,h);
-    arrows=[];var n=Math.min(70,Math.max(18,Math.floor(w*h/22000)));
-    for(var i=0;i<n;i++)arrows.push(make());
+    arrows=[];var n=Math.min(18,Math.max(8,Math.floor(w*h/60000)));
+    for(var i=0;i<n;i++)arrows.push({x:rnd(0,w),y:rnd(0,h),a:rnd(0,Math.PI*2),v:rnd(.08,.3),len:rnd(26,70),turn:rnd(-.0012,.0012),al:rnd(.05,.12)});
   }
   function drawArrow(p){
-    var dx=Math.cos(p.a),dy=Math.sin(p.a),tx=p.x-dx*p.len,ty=p.y-dy*p.len,hs=6+p.len*.12;
-    x.strokeStyle='rgba('+p.col+','+p.al+')';x.lineWidth=p.lw;
+    var dx=Math.cos(p.a),dy=Math.sin(p.a),tx=p.x-dx*p.len,ty=p.y-dy*p.len,hs=7+p.len*.1;
+    x.strokeStyle='rgba(158,197,232,'+p.al+')';x.lineWidth=1;
     x.beginPath();x.moveTo(tx,ty);x.lineTo(p.x,p.y);
     x.moveTo(p.x,p.y);x.lineTo(p.x+Math.cos(p.a+2.6)*hs,p.y+Math.sin(p.a+2.6)*hs);
     x.moveTo(p.x,p.y);x.lineTo(p.x+Math.cos(p.a-2.6)*hs,p.y+Math.sin(p.a-2.6)*hs);
     x.stroke();
   }
-  function burst(px,py){
-    for(var i=0;i<12;i++){
-      var a=(i/12)*Math.PI*2+rnd(-.2,.2);
-      bursts.push({x:px,y:py,a:a,v:rnd(3,6.5),len:rnd(18,44),life:70,col:COLS[Math.floor(Math.random()*COLS.length)]});
-    }
-  }
-  function frame(t){
-    x.fillStyle='rgba(10,10,11,.2)';x.fillRect(0,0,w,h);
-
+  function frame(){
+    x.clearRect(0,0,w,h);
     arrows.forEach(function(p){
-      p.a+=p.turn;
-      if(Math.random()<.003)p.a+=rnd(-1.4,1.4);
-      if(Math.random()<.0008)p.col=COLS[Math.floor(Math.random()*COLS.length)];
-      var dx=p.x-mx,dy=p.y-my,d=Math.sqrt(dx*dx+dy*dy),sp=p.v;
-      if(d<R){
-        var away=Math.atan2(dy,dx),diff=Math.atan2(Math.sin(away-p.a),Math.cos(away-p.a));
-        p.a+=diff*.08*(1-d/R);sp=p.v*(1+(1-d/R)*2.2);
+      if(!still){
+        p.a+=p.turn;p.x+=Math.cos(p.a)*p.v;p.y+=Math.sin(p.a)*p.v;
+        var m=90;
+        if(p.x<-m)p.x=w+m;else if(p.x>w+m)p.x=-m;
+        if(p.y<-m)p.y=h+m;else if(p.y>h+m)p.y=-m;
       }
-      p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;
-      var m=90;
-      if(p.x<-m)p.x=w+m;else if(p.x>w+m)p.x=-m;
-      if(p.y<-m)p.y=h+m;else if(p.y>h+m)p.y=-m;
       drawArrow(p);
     });
-
-    bursts=bursts.filter(function(b){
-      b.x+=Math.cos(b.a)*b.v;b.y+=Math.sin(b.a)*b.v;b.v*=.985;b.life--;
-      drawArrow({x:b.x,y:b.y,a:b.a,len:b.len,col:b.col,al:Math.max(0,b.life/70)*.55,lw:1.5});
-      return b.life>0;
-    });
-
-    if(t>nextBar){
-      nextBar=t+rnd(500,2400);
-      for(var i=0,n=1+Math.floor(Math.random()*3);i<n;i++)
-        bars.push({y:rnd(0,h),h:rnd(2,14),x:rnd(-40,w*.4),w:rnd(w*.25,w),ttl:3+Math.floor(Math.random()*6),al:rnd(.04,.11)});
-    }
-    bars=bars.filter(function(b){
-      x.fillStyle='rgba(255,106,61,'+b.al+')';x.fillRect(b.x+rnd(-6,6),b.y,b.w,b.h);
-      return--b.ttl>0;
-    });
-
     if(!still&&!document.hidden)requestAnimationFrame(frame);
   }
-
-  window.addEventListener('resize',function(){size();if(still)frame(0)});
+  window.addEventListener('resize',function(){size();if(still)frame()});
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&!still)requestAnimationFrame(frame)});
-  if(!still){
-    window.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY});
-    window.addEventListener('pointerleave',function(){mx=-999;my=-999});
-    window.addEventListener('pointerdown',function(e){
-      mx=e.clientX;my=e.clientY;
-      if(e.target.closest&&e.target.closest('a,button'))return;
-      burst(e.clientX,e.clientY);
-    });
-  }
-  size();
-  if(still){for(var i=0;i<30;i++)frame(0)}else requestAnimationFrame(frame);
+  size();frame();
 })();
 </script>
 </body>
