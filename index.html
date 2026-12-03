@@ -6,81 +6,60 @@
 <title>arrow.1.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--ink:#ece9e2;--dim:#8b8982;--rule:rgba(236,233,226,.14);--accent:#7cc0ee;
---serif:"Instrument Serif",Georgia,"Times New Roman",serif;
---sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+:root{--bg:#0d0e10;--ink:#ebe8e1;--dim:#8d8b84;--rule:rgba(235,232,225,.13);--accent:#6fb3e6;
+--head:"Fraunces",Georgia,"Times New Roman",serif;
+--body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
 color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
 :root[data-theme="dark"]{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
-background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(420px circle at var(--x,70%) var(--y,10%),rgba(124,192,238,.07),transparent 70%)}
-.wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:26px 24px 40px;min-height:100vh;display:flex;flex-direction:column}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:26px 24px 36px;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:14px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
-.who{display:flex;align-items:center;gap:10px;color:var(--ink);white-space:nowrap}
-.who img{width:28px;height:28px;border-radius:50%;object-fit:cover}
-nav{display:flex;gap:22px;overflow-x:auto}
-nav a{color:var(--dim);position:relative;padding:4px 0;white-space:nowrap;transition:color .2s}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--rule);font-size:14px}
+.who{display:flex;align-items:center;gap:10px;font-weight:500;white-space:nowrap}
+.who img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+nav{display:flex;gap:20px;overflow-x:auto}
+nav a{color:var(--dim);padding:3px 0;border-bottom:1px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
 nav a:hover{color:var(--ink)}
-nav a[aria-current="page"]{color:var(--ink)}
-nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent)}
-.page{animation:in .55s cubic-bezier(.2,.7,.2,1)}
-@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero{padding:11vh 0 7vh}
-h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(64px,17vw,176px);line-height:.92;letter-spacing:-.03em}
-.ch{display:inline-block;opacity:0;transform:translateY(.28em);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes up{to{opacity:1;transform:none}}
-.lede{max-width:34ch;margin:30px 0 0;font-size:clamp(18px,2.6vw,23px);line-height:1.5}
-.status{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;font-size:14px;color:var(--dim)}
-.dot{width:7px;height:7px;border-radius:50%;background:#7fd1a0;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.3}}
-.big{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--rule);padding:26px 0 30px}
-.big a{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:clamp(30px,6vw,54px);line-height:1.1;transition:padding .3s,color .2s}
-.big a small{font-family:var(--sans);font-size:13px;color:var(--dim)}
-.big a:hover{padding-left:14px;color:var(--accent)}
-.ph{display:flex;gap:12px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);padding:44px 0 0;margin:0}
-.ph span{color:var(--ink)}
-.pt{margin:14px 0 34px;font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,92px);line-height:1;letter-spacing:-.02em}
-.pt em{color:var(--accent)}
-.prose{max-width:60ch;font-size:clamp(17px,2.2vw,20px);line-height:1.7}
-.prose p{margin:0 0 22px}
-.vals{display:grid;grid-template-columns:1fr;gap:0;margin-top:40px;border-top:1px solid var(--rule)}
-@media (min-width:760px){.vals{grid-template-columns:repeat(3,1fr)}}
-.val{padding:22px 24px 22px 0}
-.val h3{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:28px}
-.val p{margin:0;color:var(--dim);font-size:14px}
-.list{margin:0;padding:0;list-style:none}
-.item{display:block;position:relative;padding:22px 44px 22px 0;border-top:1px solid var(--rule);transition:padding .3s}
-.list li:last-child .item{border-bottom:1px solid var(--rule)}
-.item:hover{padding-left:12px}
-.t{font-family:var(--serif);font-size:clamp(30px,5.5vw,46px);line-height:1.1;transition:color .2s}
-.item:hover .t{color:var(--accent);font-style:italic}
-.d{margin:8px 0 6px;max-width:56ch;opacity:.88}
-.m{font-size:13px;color:var(--dim)}
-.go{position:absolute;right:0;top:26px;color:var(--dim);transition:transform .25s,color .2s}
-.item:hover .go{transform:translate(4px,-4px);color:var(--accent)}
-.grp{display:grid;grid-template-columns:1fr;gap:10px;border-top:1px solid var(--rule);padding:22px 0}
-@media (min-width:760px){.grp{grid-template-columns:190px 1fr}}
-.grp h3{margin:0;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.grp p{margin:0;font-family:var(--serif);font-size:clamp(26px,4.4vw,38px);line-height:1.25}
-.grp p i{font-style:normal;color:var(--dim)}
-.links{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.links a{align-self:flex-start;font-family:var(--serif);font-size:clamp(34px,7vw,64px);line-height:1.15;border-bottom:1px solid var(--rule);transition:color .2s,border-color .2s}
-.links a:hover{color:var(--accent);border-color:var(--accent)}
-.note{color:var(--dim);max-width:46ch;margin:26px 0 0}
-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--rule);margin-top:56px;padding-top:22px;font-size:14px;color:var(--dim)}
-footer a,footer button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;transition:color .2s}
-footer a:hover,footer button:hover{color:var(--ink)}
-#next{color:var(--ink)}
-@media (max-width:560px){nav{gap:16px}.who span{display:none}.who img{display:block}}
-@media (prefers-reduced-motion:reduce){.page,.ch{animation:none;opacity:1;transform:none}.dot{animation:none}*{transition:none!important}}
+nav a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+.page{animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{font-family:var(--head);font-weight:400;margin:0}
+.name{font-size:clamp(46px,11vw,96px);line-height:1;letter-spacing:-.02em;margin:64px 0 26px}
+.intro{max-width:36em;font-size:clamp(18px,2.3vw,21px);line-height:1.6;margin:0 0 54px}
+.sec{margin:0 0 14px;font-size:13px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;font-family:var(--body);font-weight:500}
+.entry{display:grid;grid-template-columns:1fr;gap:4px;padding:18px 0;border-top:1px solid var(--rule)}
+@media (min-width:700px){.entry{grid-template-columns:150px 1fr;gap:24px}}
+.entry time{font-size:14px;color:var(--dim)}
+.entry h3{font-size:21px;margin-bottom:4px}
+.entry p{margin:0;color:#c9c6bf;max-width:44em}
+.more{display:inline-block;margin-top:14px;color:var(--accent)}
+.more:hover{text-decoration:underline}
+.pt{font-size:clamp(34px,7vw,56px);line-height:1.08;letter-spacing:-.015em;margin:54px 0 24px}
+.lead{max-width:38em;font-size:18px;margin:0 0 34px}
+.proj{padding:26px 0;border-top:1px solid var(--rule)}
+.proj h3{font-size:28px;margin-bottom:6px}
+.proj .tag{color:var(--dim);font-size:14px;margin:0 0 14px}
+.proj p{margin:0 0 14px;max-width:42em;color:#c9c6bf}
+.proj a.vis{color:var(--accent)}
+.proj a.vis:hover{text-decoration:underline}
+dl{margin:18px 0 6px;display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){dl{grid-template-columns:170px 1fr;gap:12px 24px}}
+dt{font-weight:500}
+dd{margin:0;color:#c9c6bf}
+.prose p{max-width:38em;font-size:18px;margin:0 0 20px}
+.big{display:inline-block;font-family:var(--head);font-size:clamp(32px,7vw,58px);line-height:1.15;border-bottom:1px solid var(--rule);margin:6px 0 24px;transition:color .2s,border-color .2s}
+.big:hover{color:var(--accent);border-color:var(--accent)}
+.fine{color:var(--dim);font-size:14px;max-width:34em}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;margin-top:56px;padding-top:20px;border-top:1px solid var(--rule);font-size:14px;color:var(--dim)}
+footer a:hover{color:var(--ink)}
+footer .nx{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.page{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -92,44 +71,41 @@ footer a:hover,footer button:hover{color:var(--ink)}
 
   <main>
     <section class="page" id="page-home" hidden>
-      <div class="hero">
-        <h1 id="name"></h1>
-        <p class="lede" id="lede"></p>
-        <p class="status"><span class="dot"></span><span id="status"></span></p>
-      </div>
-      <div class="big" id="bigLinks"></div>
-    </section>
-
-    <section class="page" id="page-about" hidden>
-      <p class="ph"><span>01</span>About</p>
-      <h2 class="pt" id="aboutTitle"></h2>
-      <div class="prose" id="aboutText"></div>
-      <div class="vals" id="vals"></div>
+      <h1 class="name" id="name"></h1>
+      <p class="intro" id="intro"></p>
+      <p class="sec">Latest from the log</p>
+      <div id="latest"></div>
+      <a class="more" href="#log">See the whole log →</a>
     </section>
 
     <section class="page" id="page-work" hidden>
-      <p class="ph"><span>02</span>Work</p>
-      <h2 class="pt" id="workTitle"></h2>
-      <ul class="list" id="worklist"></ul>
+      <h2 class="pt">Work</h2>
+      <p class="lead" id="workLead"></p>
+      <div id="workList"></div>
     </section>
 
-    <section class="page" id="page-stack" hidden>
-      <p class="ph"><span>03</span>Stack</p>
-      <h2 class="pt" id="stackTitle"></h2>
-      <div id="stackGroups"></div>
+    <section class="page" id="page-log" hidden>
+      <h2 class="pt">Log</h2>
+      <p class="lead" id="logLead"></p>
+      <div id="logList"></div>
+    </section>
+
+    <section class="page" id="page-about" hidden>
+      <h2 class="pt">About</h2>
+      <div class="prose" id="aboutText"></div>
     </section>
 
     <section class="page" id="page-contact" hidden>
-      <p class="ph"><span>04</span>Contact</p>
-      <h2 class="pt" id="contactTitle"></h2>
-      <div class="links" id="links"></div>
-      <p class="note" id="contactNote"></p>
+      <h2 class="pt">Contact</h2>
+      <p class="lead" id="contactLead"></p>
+      <div id="links"></div>
+      <p class="fine" id="fine"></p>
     </section>
   </main>
 
   <footer>
     <span id="foot"></span>
-    <span><button type="button" id="top">Back to top ↑</button> &nbsp;·&nbsp; <a id="next" href="#about"></a></span>
+    <a class="nx" id="next" href="#work"></a>
   </footer>
 </div>
 
@@ -137,58 +113,64 @@ footer a:hover,footer button:hover{color:var(--ink)}
 /* ===== EDIT YOUR DETAILS HERE ===== */
 var DATA={
   name:"arrow.1.1",
-  lede:"I build Discord bots and the web services that connect them to Roblox: login flows, role syncing and dashboards.",
-  status:"Building Royal Guard",
   avatar:"avatar.png",   /* optional: upload a square picture to the repo with this name */
-  about:{
-    title:"Hello, I’m <em>arrow.</em>",
-    text:[
-      "I started by tinkering with Discord bots and kept going until they grew into proper services, with databases, web dashboards and logins.",
-      "What I enjoy most is the glue: the moment a Discord server, a Roblox account and a website all have to agree on who someone is.",
-      "I care about dull reliability, clear error messages and tools that staff can run without needing me."
-    ],
-    values:[
-      {t:"Reliable",d:"Fewer surprises beat clever features."},
-      {t:"Clear",d:"Plain wording, helpful errors, obvious buttons."},
-      {t:"Owned",d:"I build it, run it and fix it when it breaks."}
-    ]
-  },
-  workTitle:"Things I’ve <em>built.</em>",
+  intro:"I make Discord bots for Roblox communities, and the websites behind them. The main one is Royal Guard, which handles verification, ranks and roles for military-style groups.",
+  workLead:"Two projects that run every day.",
   work:[
-    {name:"Royal Guard",desc:"A Discord bot that links members to their Roblox accounts and hands out roles to match their group rank.",meta:"Bot · Python, MongoDB",url:"https://discord.gg/UZ7raGDKhV"},
-    {name:"arrowindustries.xyz",desc:"The website behind the bot: verification pages, an admin panel and account-linking endpoints.",meta:"Web · Flask, Railway",url:"https://arrowindustries.xyz"}
+    {
+      name:"Royal Guard",
+      tag:"Discord bot · Python, MongoDB",
+      text:"Connects a member’s Discord account to their Roblox account, then gives them the roles that match their rank in the group. One codebase runs separately branded bots for different communities, each with its own name, crest and settings.",
+      list:[
+        {k:"Ways to verify",v:"Roblox login, a private ticket, confirming inside a small Roblox game, or reading the Roblox account already linked in Discord settings."},
+        {k:"Ranks and roles",v:"Rank binds tie a Roblox group rank to Discord roles and an optional nickname prefix. Staff can browse them per group."},
+        {k:"Staff tools",v:"Manual verify and unverify, logs for every verification, and a dashboard for server owners."}
+      ],
+      url:"https://discord.gg/UZ7raGDKhV",urlLabel:"Join the support server"
+    },
+    {
+      name:"arrowindustries.xyz",
+      tag:"Website · Flask, hosted on Railway",
+      text:"The website behind the bot. It handles the login and linking pages, receives confirmations from the Roblox game and holds the admin panel.",
+      list:[],
+      url:"https://arrowindustries.xyz",urlLabel:"Visit the site"
+    }
   ],
-  stackTitle:"What I build <em>with.</em>",
-  stack:[
-    {g:"Languages",items:["Python","JavaScript","HTML","CSS"]},
-    {g:"Services",items:["Flask","MongoDB","Railway","GitHub Pages"]},
-    {g:"Platforms",items:["Discord API","Roblox API","OAuth 2.0"]}
+  logLead:"Short notes on what I’ve been changing.",
+  log:[
+    {date:"1 Dec 2026",title:"Moved to my own domains",text:"The bot’s website now lives on its own domain, and this site has another."},
+    {date:"24 Nov 2026",title:"Verify with Discord connections",text:"Members can verify using the Roblox account they already linked in Discord’s settings. Their roles arrive a few seconds after they finish."},
+    {date:"24 Nov 2026",title:"A better view of rank binds",text:"Staff pick a group from a dropdown and see every rank with its nickname prefix and bound roles on one screen."}
   ],
-  contactTitle:"Let’s <em>talk.</em>",
-  contactNote:"Discord is the quickest way to reach me.",
-  links:[
-    {label:"Discord",url:"https://discord.gg/UZ7raGDKhV"},
-    {label:"arrowindustries.xyz",url:"https://arrowindustries.xyz"}
-  ]
+  about:[
+    "I build things for Roblox communities that run on Discord: bots, verification flows and the small websites behind them.",
+    "Most of it starts with a request from staff, like “can members verify without opening a ticket?” or “can we see every rank at a glance?” I try to keep the result simple enough for a moderator to use without asking me.",
+    "I run the bot and its website myself, so when something breaks, I’m the one fixing it."
+  ],
+  contactLead:"The quickest way to reach me is on Discord.",
+  links:[{label:"Discord ↗",url:"https://discord.gg/UZ7raGDKhV"}],
+  fine:"This site is independent and not affiliated with any other developer or portfolio."
 };
 /* ===== END OF DETAILS ===== */
 
 (function(){
   var $=function(i){return document.getElementById(i)};
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function rich(node,html){node.innerHTML=html}   /* only used with your own text above */
+  function entry(e){
+    var d=el('div','entry');d.appendChild(el('time',null,e.date));
+    var b=el('div');b.appendChild(el('h3',null,e.title));b.appendChild(el('p',null,e.text));d.appendChild(b);return d;
+  }
 
-  var PAGES=[{id:'home',label:'Home'},{id:'about',label:'About'},{id:'work',label:'Work'},{id:'stack',label:'Stack'},{id:'contact',label:'Contact'}];
+  var PAGES=[{id:'home',label:'Home'},{id:'work',label:'Work'},{id:'log',label:'Log'},{id:'about',label:'About'},{id:'contact',label:'Contact'}];
 
   $('brand').textContent=DATA.name;
-  $('lede').textContent=DATA.lede;
-  $('status').textContent=DATA.status;
+  $('name').textContent=DATA.name;
+  $('intro').textContent=DATA.intro;
+  $('workLead').textContent=DATA.workLead;
+  $('logLead').textContent=DATA.logLead;
+  $('contactLead').textContent=DATA.contactLead;
+  $('fine').textContent=DATA.fine;
   $('foot').textContent='© 2026 '+DATA.name;
-
-  var h=$('name');h.setAttribute('aria-label',DATA.name);
-  DATA.name.split('').forEach(function(ch,i){
-    var s=el('span','ch',ch);s.setAttribute('aria-hidden','true');s.style.animationDelay=(i*60)+'ms';h.appendChild(s);
-  });
 
   if(DATA.avatar){
     var img=new Image();img.alt='';
@@ -198,32 +180,22 @@ var DATA={
 
   PAGES.forEach(function(p){var a=el('a',null,p.label);a.href='#'+p.id;a.dataset.id=p.id;$('nav').appendChild(a)});
 
-  var big=$('bigLinks');
-  [['about','About me','who I am'],['work','My work','what I’ve built'],['contact','Say hello','get in touch']].forEach(function(r){
-    var a=el('a',null,r[1]+' ');a.href='#'+r[0];a.appendChild(el('small',null,r[2]+' →'));big.appendChild(a);
-  });
+  DATA.log.slice(0,3).forEach(function(e){$('latest').appendChild(entry(e))});
+  DATA.log.forEach(function(e){$('logList').appendChild(entry(e))});
+  DATA.about.forEach(function(t){$('aboutText').appendChild(el('p',null,t))});
+  DATA.links.forEach(function(l){var a=el('a','big',l.label);a.href=l.url;a.target='_blank';a.rel='noopener';$('links').appendChild(a)});
 
-  rich($('aboutTitle'),DATA.about.title);
-  DATA.about.text.forEach(function(t){$('aboutText').appendChild(el('p',null,t))});
-  DATA.about.values.forEach(function(v){var d=el('div','val');d.appendChild(el('h3',null,v.t));d.appendChild(el('p',null,v.d));$('vals').appendChild(d)});
-
-  rich($('workTitle'),DATA.workTitle);
   DATA.work.forEach(function(w){
-    var li=el('li'),a=el('a','item');a.href=w.url;a.target='_blank';a.rel='noopener';
-    a.appendChild(el('div','t',w.name));a.appendChild(el('p','d',w.desc));a.appendChild(el('div','m',w.meta));a.appendChild(el('span','go','↗'));
-    li.appendChild(a);$('worklist').appendChild(li);
+    var s=el('article','proj');
+    s.appendChild(el('h3',null,w.name));s.appendChild(el('p','tag',w.tag));s.appendChild(el('p',null,w.text));
+    if(w.list.length){
+      var dl=el('dl');
+      w.list.forEach(function(r){dl.appendChild(el('dt',null,r.k));dl.appendChild(el('dd',null,r.v))});
+      s.appendChild(dl);
+    }
+    var a=el('a','vis',w.urlLabel+' →');a.href=w.url;a.target='_blank';a.rel='noopener';s.appendChild(a);
+    $('workList').appendChild(s);
   });
-
-  rich($('stackTitle'),DATA.stackTitle);
-  DATA.stack.forEach(function(s){
-    var g=el('div','grp');g.appendChild(el('h3',null,s.g));
-    var p=el('p');s.items.forEach(function(it,i){p.appendChild(document.createTextNode(it));if(i<s.items.length-1)p.appendChild(el('i',null,' / '))});
-    g.appendChild(p);$('stackGroups').appendChild(g);
-  });
-
-  rich($('contactTitle'),DATA.contactTitle);
-  $('contactNote').textContent=DATA.contactNote;
-  DATA.links.forEach(function(l){var a=el('a',null,l.label+' ↗');a.href=l.url;a.target='_blank';a.rel='noopener';$('links').appendChild(a)});
 
   function show(id){
     var p=PAGES.filter(function(x){return x.id===id})[0]||PAGES[0];
@@ -231,17 +203,11 @@ var DATA={
     [].forEach.call($('nav').children,function(a){a.setAttribute('aria-current',a.dataset.id===p.id?'page':'false')});
     document.title=p.id==='home'?DATA.name:DATA.name+' · '+p.label;
     var nx=PAGES[(PAGES.indexOf(p)+1)%PAGES.length];
-    $('next').textContent='Next · '+nx.label+' →';$('next').href='#'+nx.id;
+    $('next').textContent='Next: '+nx.label+' →';$('next').href='#'+nx.id;
     window.scrollTo(0,0);
   }
   addEventListener('hashchange',function(){show(location.hash.slice(1))});
-  $('top').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
   show(location.hash.slice(1)||'home');
-
-  addEventListener('pointermove',function(e){
-    document.body.style.setProperty('--x',e.clientX+'px');
-    document.body.style.setProperty('--y',e.clientY+'px');
-  });
 })();
 </script>
 </body>
