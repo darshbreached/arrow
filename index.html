@@ -141,6 +141,14 @@ a.proj:hover{background:var(--glass2);transform:translateY(-1px)}
   .bar{margin:12px 0 6px;font-size:11px}.btns{gap:30px}.btns .pp{width:50px;height:50px}
   .ctrls{top:16px;right:16px}.ctrl{width:44px;height:44px}.menu{top:68px;right:16px}
 }
+
+.gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;width:100%;
+  background:rgba(5,5,5,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);color:var(--ink);cursor:pointer;transition:opacity .7s,visibility .7s,backdrop-filter .7s}
+:root[data-theme="light"] .gate{background:rgba(235,235,235,.75)}
+.gate.out{opacity:0;visibility:hidden;pointer-events:none}
+.gate b{font-weight:400;font-size:clamp(34px,9vw,56px);letter-spacing:.2em;padding-left:.2em}
+.gate span{font-size:12.5px;letter-spacing:.3em;color:var(--dim);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
 </style>
 </head>
 <body>
@@ -195,6 +203,8 @@ a.proj:hover{background:var(--glass2);transform:translateY(-1px)}
     <section class="panel" id="p-specializing" role="tabpanel" hidden><div class="chips" id="chips"></div></section>
   </main>
 </div>
+
+<button class="gate" id="gate" aria-label="Enter site"><b id="gname"></b><span>tap to enter</span></button>
 
 <audio id="au" preload="auto"></audio>
 
@@ -278,6 +288,8 @@ var DATA={
   au.ontimeupdate=function(){if(au.duration){$('seek').value=au.currentTime/au.duration*100;$('cur').textContent=fmt(au.currentTime)}};
   $('seek').oninput=function(){if(au.duration)au.currentTime=this.value/100*au.duration};
   document.addEventListener('click',function(e){if(!e.target.closest('#player,#mbtn'))$('player').classList.remove('open')});
+  $('gname').textContent=DATA.name;
+  $('gate').onclick=function(){au.play().catch(function(){});this.classList.add('out');var g=this;setTimeout(function(){g.remove()},900)};
   load(0);ui();
   /* autoplay: try now; browsers usually block it, so start on the first tap/click/key instead */
   (function(){
