@@ -196,7 +196,7 @@ a.proj:hover{background:var(--glass2);transform:translateY(-1px)}
   </main>
 </div>
 
-<audio id="au" preload="none"></audio>
+<audio id="au" preload="auto"></audio>
 
 <script>
 /* ===== EDIT YOUR DETAILS HERE ===== */
@@ -279,6 +279,22 @@ var DATA={
   $('seek').oninput=function(){if(au.duration)au.currentTime=this.value/100*au.duration};
   document.addEventListener('click',function(e){if(!e.target.closest('#player,#mbtn'))$('player').classList.remove('open')});
   load(0);ui();
+  /* autoplay: try now; browsers usually block it, so start on the first tap/click/key instead */
+  (function(){
+    var go=function(){au.play().catch(function(){})};
+    function arm(){
+      var done=false;
+      function start(e){
+        if(done)return;
+        if(e&&e.target&&e.target.closest&&e.target.closest('#pp,#prev,#next,#seek'))return finish();
+        go();finish();
+      }
+      function finish(){done=true;['click','keydown','touchend'].forEach(function(t){document.removeEventListener(t,start,true)})}
+      ['click','keydown','touchend'].forEach(function(t){document.addEventListener(t,start,true)});
+    }
+    var p=au.play();
+    if(p&&p.catch)p.then(function(){},arm);else arm();
+  })();
 
   /* rain */
   var c=$('rain'),x=c.getContext('2d'),w,h,dpr=Math.min(devicePixelRatio||1,2),drops=[],rip=[],gl=[],gd=[],rc='215,215,215';
